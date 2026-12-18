@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ClearCare — Tamil Nadu Smart Hospital Network</title>
+  <!-- SVG Data-URI Favicon matching the Medical Cross & Sweeping Leaf Logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23F7F9FA'/%3E%3Cpath fill='%231E88C7' d='M39.5 76.5 L26.5 78.2 C20.8 78.8 18.2 75.2 17.8 69.5 L16.5 51 C16 44.2 20.2 40.5 26.8 40.5 L39.2 40.5 C40.8 40.5 41.4 39.7 41.4 38 L41.6 26.8 C41.7 20.4 45.8 17.2 52.2 17.5 L68.8 18.4 C74.8 18.8 77.6 22.4 77 28 Q76.4 33 75 37.6 Q74.3 33 73.6 28.6 C73.1 25.3 71.2 24 67.6 24.2 L52.8 25 C50 25.2 49 26.6 49.1 29.4 L49.4 38.4 C49.6 44.2 45.8 47.4 39.4 47.4 L28 47.4 C24.8 47.4 23.6 48.8 23.4 52 L22.8 68.2 C22.6 72.2 24.2 74.2 28.4 74.8 Z'/%3E%3Cpath fill='%231E88C7' d='M63 57.5 C54 61.5 49.2 67.8 48.6 77.2 L49.2 92.6 C49.4 95.4 50.6 96.4 53.4 96.4 L68.2 96.2 C71 96.2 72 95 72 92.2 L72 82 C72 75.8 75.8 72.8 81.8 72.8 L93.4 72.8 C96.4 72.8 97.6 71.4 97.8 68.2 L98.8 52.8 C99 49.4 97.2 47.6 93.6 47 L89.5 46.2 L94.8 45.2 C100.2 44.6 102.8 47.8 103.2 53.6 L104.5 70.2 C105 76.8 101 80.6 94.4 80.8 L82.6 81 C80.8 81 80 81.8 80 83.6 L80 94 C80 100.6 75.8 104.4 69.2 104.4 L51.2 104.2 C44.4 104.2 41.6 99.8 41.8 92.8 L42.2 79.4 C42.5 67.8 46.2 61 54.4 58.2 C57.6 57.1 60.4 57 63 57.5 Z'/%3E%3Cpath fill='%233EC6B5' d='M40.8 66.8 C38.2 56.8 43 47.8 55.6 46.2 C64.8 45 71.8 43.2 79.2 37.8 C83.2 35 86.6 37.4 86.6 44 C86.6 58.2 81.8 68.4 73.2 72.8 C66.2 76.4 58.2 76.2 52.8 73.8 C61.2 73.4 68.8 70.2 73.6 64.4 C77.6 59.6 78.8 53.6 78.6 48.2 C72.2 51.6 66.6 52.8 58.6 52.8 C48.8 52.8 43.2 56.4 40.8 66.8 Z'/%3E%3C/svg%3E">
+  <!-- Google Font: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- REUSABLE INLINE SVG MEDICAL LOGO (CROSS + SWEEPING LEAF)  -->
+  <!-- ========================================================= -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="cc-med-logo" viewBox="0 0 120 120">
+        <!-- Top-Left Ocean-Blue Sweeping Ribbon Outline -->
+        <path fill="#1E88C7" d="M 39.5 76.5
+          L 26.5 78.2
+          C 20.8 78.8 18.2 75.2 17.8 69.5
+          L 16.5 51.0
+          C 16.0 44.2 20.2 40.5 26.8 40.5
+          L 39.2 40.5
+          C 40.8 40.5 41.4 39.7 41.4 38.0
+          L 41.6 26.8
+          C 41.7 20.4 45.8 17.2 52.2 17.5
+          L 68.8 18.4
+          C 74.8 18.8 77.6 22.4 77.0 28.0
+          Q 76.4 33.0 75.0 37.6
+          Q 74.3 33.0 73.6 28.6
+          C 73.1 25.3 71.2 24.0 67.6 24.2
+          L 52.8 25.0
+          C 50.0 25.2 49.0 26.6 49.1 29.4
+          L 49.4 38.4
+          C 49.6 44.2 45.8 47.4 39.4 47.4
+          L 28.0 47.4
+          C 24.8 47.4 23.6 48.8 23.4 52.0
+          L 22.8 68.2
+          C 22.6 72.2 24.2 74.2 28.4 74.8
+          Z"/>
+        <!-- Bottom-Right Ocean-Blue Ribbon Outline & Curved Leaf Stem -->
+        <path fill="#1E88C7" d="M 63.0 57.5
+          C 54.0 61.5 49.2 67.8 48.6 77.2
+          L 49.2 92.6
+          C 49.4 95.4 50.6 96.4 53.4 96.4
+          L 68.2 96.2
+          C 71.0 96.2 72.0 95.0 72.0 92.2
+          L 72.0 82.0
+          C 72.0 75.8 75.8 72.8 81.8 72.8
+          L 93.4 72.8
+          C 96.4 72.8 97.6 71.4 97.8 68.2
+          L 98.8 52.8
+          C 99.0 49.4 97.2 47.6 93.6 47.0
+          L 89.5 46.2
+          L 94.8 45.2
+          C 100.2 44.6 102.8 47.8 103.2 53.6
+          L 104.5 70.2
+          C 105.0 76.8 101.0 80.6 94.4 80.8
+          L 82.6 81.0
+          C 80.8 81.0 80.0 81.8 80.0 83.6
+          L 80.0 94.0
+          C 80.0 100.6 75.8 104.4 69.2 104.4
+          L 51.2 104.2
+          C 44.4 104.2 41.6 99.8 41.8 92.8
+          L 42.2 79.4
+          C 42.5 67.8 46.2 61.0 54.4 58.2
+          C 57.6 57.1 60.4 57.0 63.0 57.5 Z"/>
+        <!-- Centered Vibrant Mint-Teal Sweeping Hollow Leaf -->
+        <path fill="#3EC6B5" d="M 40.8 66.8
+          C 38.2 56.8 43.0 47.8 55.6 46.2
+          C 64.8 45.0 71.8 43.2 79.2 37.8
+          C 83.2 35.0 86.6 37.4 86.6 44.0
+          C 86.6 58.2 81.8 68.4 73.2 72.8
+          C 66.2 76.4 58.2 76.2 52.8 73.8
+          C 61.2 73.4 68.8 70.2 73.6 64.4
+          C 77.6 59.6 78.8 53.6 78.6 48.2
+          C 72.2 51.6 66.6 52.8 58.6 52.8
+          C 48.8 52.8 43.2 56.4 40.8 66.8 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ========================================================= -->
+  <!-- STARTUP SPLASH SCREEN                                     -->
+  <!-- ========================================================= -->
+  <div id="startup-splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 text-center" style="background-color: var(--bg);">
+    <div class="surface-card p-8 max-w-sm w-full flex flex-col items-center space-y-4 splash-logo-anim">
+      <div class="w-28 h-28 rounded-3xl p-2 flex items-center justify-center shadow-md border border-theme" style="background-color: #F7F9FA;">
+        <svg class="w-full h-full" aria-label="ClearCare Medical Cross and Leaf Logo"><use href="#cc-med-logo"/></svg>
+      </div>
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent);">Tamil Nadu Smart Hospital Network</div>
+        <h1 class="text-2xl font-extrabold mt-1 mb-0">ClearCare</h1>
+        <p class="text-xs text-sub font-bold mt-1 mb-0">Queue updates, food ordering, reports, indoor GPS &amp; billing</p>
+      </div>
+      <div class="w-full h-2 rounded-full surface-soft overflow-hidden">
+        <div class="h-full rounded-full splash-bar-anim" style="background-color: var(--accent);"></div>
+      </div>
+      <button type="button" id="splash-skip-btn" class="btn-subtle px-4 py-2 text-xs">Enter Now &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- GLOBAL TOAST CONTAINER                                    -->
+  <!-- ========================================================= -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] w-[calc(100vw-2rem)] max-w-sm space-y-2 pointer-events-none" aria-live="polite"></div>
+
+  <!-- ========================================================= -->
+  <!-- PERSISTENT PORTAL HEADER (SHOWN WHEN LOGGED INTO HOSPITAL)-->
+  <!-- ========================================================= -->
+  <header id="app-header" class="hidden sticky top-0 z-40 border-b border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--card) 92%, transparent);">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" id="header-all-hospitals" class="btn-subtle px-3 py-1.5 text-xs shrink-0" style="min-height: 36px;">&larr; All Hospitals</button>
+        <div class="w-9 h-9 rounded-xl p-1 flex items-center justify-center shrink-0 border border-theme" style="background-color: #F7F9FA;" aria-hidden="true">
+          <svg class="w-full h-full"><use href="#cc-med-logo"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="header-hospital-name" class="font-extrabold text-sm sm:text-base truncate">Government Hospital</span>
+            <span id="header-badge-primary" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold surface-accent">ID</span>
+            <span id="header-badge-secondary" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold surface-soft">Ticket</span>
+          </div>
+          <div id="header-subline" class="text-xs text-sub font-semibold truncate">Patient Portal</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="theme-toggle-app" class="btn-subtle px-3 py-1.5 text-xs" style="min-height: 36px;">Theme</button>
+        <button type="button" id="global-signout" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 0: TAMIL NADU HOSPITAL DIRECTORY LANDING PAGE        -->
+  <!-- ========================================================= -->
+  <main id="view-directory" class="max-w-5xl mx-auto px-4 py-6 sm:py-10 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-14 h-14 rounded-2xl p-1.5 flex items-center justify-center shrink-0 border border-theme shadow-sm" style="background-color: #F7F9FA;">
+          <svg class="w-full h-full" aria-label="ClearCare Logo"><use href="#cc-med-logo"/></svg>
+        </div>
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold surface-soft" style="color: var(--accent);">Tamil Nadu Smart Hospital Network</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold m-0">ClearCare</h1>
+          <p class="text-sm text-sub font-semibold m-0">Select your hospital to view live queues, CareBite food ordering, reports, indoor GPS &amp; billing.</p>
+        </div>
+      </div>
+      <button type="button" id="theme-toggle-dir" class="btn-subtle px-3.5 py-2 text-xs">Toggle Theme</button>
+    </div>
+
+    <div class="surface-card p-4">
+      <label for="dir-search" class="sr-only">Search hospitals by name or city</label>
+      <input id="dir-search" type="search" class="field-input" placeholder="Search hospital by name, city, or wing (e.g. Covai, Madurai, Chennai, Trichy)...">
+    </div>
+
+    <section id="dir-hospital-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Hospital Directory"></section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: HOSPITAL ENTRY & AUTHENTICATION SCREEN            -->
+  <!-- ========================================================= -->
+  <main id="view-auth" class="hidden max-w-xl mx-auto px-4 py-6 sm:py-8 space-y-5">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" id="auth-switch-hospital" class="btn-subtle px-3.5 py-2 text-xs">&larr; Switch Hospital</button>
+      <button type="button" id="theme-toggle-auth" class="btn-subtle px-3.5 py-2 text-xs">Toggle Theme</button>
+    </div>
+
+    <!-- Active Hospital Summary Header -->
+    <section class="surface-card p-5 space-y-3">
+      <div class="flex items-start gap-3.5">
+        <div class="w-12 h-12 rounded-xl p-1.5 flex items-center justify-center shrink-0 border border-theme" style="background-color: #F7F9FA;" aria-hidden="true">
+          <svg class="w-full h-full"><use href="#cc-med-logo"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="auth-city-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold surface-soft" style="color: var(--accent);">City</span>
+            <span id="auth-prefix-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold surface-info">Prefix</span>
+          </div>
+          <h1 id="auth-hospital-name" class="text-xl sm:text-2xl font-extrabold mt-1 mb-0">Government Hospital</h1>
+          <p id="auth-hospital-wing" class="text-xs text-sub font-bold m-0"></p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <div class="surface-soft rounded-xl p-3">
+          <div class="text-[11px] font-extrabold uppercase text-sub">Now Serving</div>
+          <div id="auth-live-serving" class="text-xl font-extrabold" style="color: var(--accent);">CV-10</div>
+        </div>
+        <div class="surface-soft rounded-xl p-3 flex flex-col justify-center">
+          <div class="text-[11px] font-extrabold uppercase text-sub">Live Status</div>
+          <div id="auth-live-wait" class="text-sm font-extrabold">Est. Wait ~8 min</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Tab Entry Card -->
+    <section class="surface-card p-5 space-y-4">
+      <div class="tab-bar grid-cols-3" role="tablist" aria-label="Hospital Sign In Options">
+        <button type="button" id="auth-tab-login" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="true" aria-controls="auth-panel-login">Patient Login</button>
+        <button type="button" id="auth-tab-register" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="false" aria-controls="auth-panel-register">New Patient</button>
+        <button type="button" id="auth-tab-staff" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="false" aria-controls="auth-panel-staff">Staff Login</button>
+      </div>
+
+      <!-- TAB 1: EXISTING PATIENT LOGIN -->
+      <form id="auth-panel-login" class="space-y-4" novalidate>
+        <div>
+          <label for="login-patient-id" class="block text-xs font-extrabold uppercase text-sub mb-1">Patient ID</label>
+          <input id="login-patient-id" type="text" class="field-input uppercase" placeholder="e.g. CV-1042" autocomplete="off">
+        </div>
+        <div>
+          <label for="login-patient-phone" class="block text-xs font-extrabold uppercase text-sub mb-1">Mobile Number for Live SMS Updates (Optional)</label>
+          <input id="login-patient-phone" type="tel" class="field-input" placeholder="e.g. +91 98422 11042">
+        </div>
+
+        <div class="flex items-center justify-between gap-2 flex-wrap surface-soft rounded-xl p-3">
+          <div>
+            <div class="text-xs font-extrabold">QR Code Check-In</div>
+            <div id="login-qr-status" class="text-[11px] text-sub font-bold">Scan hospital kiosk or badge QR</div>
+          </div>
+          <button type="button" id="login-open-qr" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Scan QR Code</button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold uppercase text-sub">Quick-Fill Registered Patients</div>
+          <div id="login-quick-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="login-patient-error" class="hidden error-banner" role="alert"></div>
+
+        <button type="submit" class="btn-primary w-full px-4 py-3 text-sm">Enter Patient Portal</button>
+      </form>
+
+      <!-- TAB 2: NEW PATIENT WALK-IN REGISTRATION -->
+      <div id="auth-panel-register" class="hidden space-y-4">
+        <form id="register-form" class="space-y-3" novalidate>
+          <div>
+            <label for="reg-name" class="block text-xs font-extrabold uppercase text-sub mb-1">Full Name *</label>
+            <input id="reg-name" type="text" class="field-input" placeholder="e.g. Priya Dharshini" required>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="reg-age" class="block text-xs font-extrabold uppercase text-sub mb-1">Age *</label>
+              <input id="reg-age" type="number" min="0" max="120" class="field-input" placeholder="e.g. 32" required>
+            </div>
+            <div>
+              <label for="reg-gender" class="block text-xs font-extrabold uppercase text-sub mb-1">Gender</label>
+              <select id="reg-gender" class="field-input">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="reg-phone" class="block text-xs font-extrabold uppercase text-sub mb-1">Mobile Number (SMS Updates) *</label>
+            <input id="reg-phone" type="tel" class="field-input" placeholder="e.g. +91 98422 55001" required>
+          </div>
+          <div>
+            <label for="reg-dept" class="block text-xs font-extrabold uppercase text-sub mb-1">Department &amp; Doctor</label>
+            <select id="reg-dept" class="field-input"></select>
+          </div>
+          <div>
+            <label for="reg-notes" class="block text-xs font-extrabold uppercase text-sub mb-1">Allergies / Emergency Contact (Optional)</label>
+            <input id="reg-notes" type="text" class="field-input" placeholder="e.g. No allergies • Contact: Arun 98422...">
+          </div>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl surface-soft cursor-pointer">
+            <input id="reg-safety" type="checkbox" class="mt-1 w-4 h-4 accent-[#1B8A8F] shrink-0">
+            <span class="text-xs font-bold leading-snug">
+              Enable Priority Mobility / Safety GPS Monitoring <span class="text-sub font-semibold">(Recommended for seniors or fall-risk patients)</span>
+            </span>
+          </label>
+
+          <!-- Anti-Fake Registration: Mandatory ₹500 Visit Deposit -->
+          <div class="surface-soft rounded-2xl p-3.5 space-y-2.5 border border-theme">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent);">Visit Registration Deposit</div>
+                <div class="text-[11px] text-sub font-bold">Prevents fake registrations &bull; Automatically deducted from your post-checkup bill</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-sm font-extrabold surface-accent shrink-0">₹500.00</span>
+            </div>
+            <div>
+              <label for="reg-pay-method" class="block text-[11px] font-extrabold uppercase text-sub mb-1">Payment Method *</label>
+              <select id="reg-pay-method" class="field-input text-xs">
+                <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+                <option value="Debit / Credit Card">Debit / Credit Card</option>
+                <option value="Hospital Registration Counter">Hospital Registration Counter (Cash / Card)</option>
+              </select>
+            </div>
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input id="reg-pay-confirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#1B8A8F] shrink-0">
+              <span class="text-xs font-bold leading-snug">
+                I authorize the <strong>₹500.00</strong> doctor visit deposit (credited &amp; reduced in my final bill after check-up).
+              </span>
+            </label>
+          </div>
+
+          <div id="reg-error" class="hidden error-banner" role="alert"></div>
+          <button type="submit" class="btn-primary w-full px-4 py-3 text-sm">Pay ₹500 &amp; Complete Registration</button>
+        </form>
+
+        <!-- Digital Check-In Pass (Shown After Registration) -->
+        <div id="reg-pass-card" class="hidden surface-soft rounded-2xl p-5 space-y-4 text-center">
+          <div class="flex items-center justify-center gap-2">
+            <div class="w-8 h-8 rounded-lg p-1 flex items-center justify-center border border-theme" style="background-color: #F7F9FA;">
+              <svg class="w-full h-full"><use href="#cc-med-logo"/></svg>
+            </div>
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent);">Digital Check-In Pass</span>
+          </div>
+          <div>
+            <div id="pass-patient-name" class="text-base font-extrabold">Patient Name</div>
+            <div id="pass-safety-badge" class="hidden inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold surface-info">Safety GPS Active</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="surface-card p-3 rounded-xl">
+              <div class="text-[10px] font-extrabold uppercase text-sub">Patient ID</div>
+              <div id="pass-pid" class="text-base font-extrabold">PT-CV-3001</div>
+              <button type="button" id="pass-copy-pid" class="btn-subtle mt-1.5 px-2.5 py-1 text-[11px]" style="min-height: 28px;">Copy ID</button>
+            </div>
+            <div class="surface-accent p-3 rounded-xl flex flex-col justify-center">
+              <div class="text-[10px] font-extrabold uppercase opacity-90">Queue Ticket</div>
+              <div id="pass-ticket" class="text-2xl font-extrabold">CV-15</div>
+            </div>
+          </div>
+          <div class="surface-card p-3 rounded-xl text-xs font-bold">
+            <div id="pass-doctor" class="text-sm font-extrabold">Dr. Name</div>
+            <div id="pass-dept-room" class="text-sub">Department • Room</div>
+            <div id="pass-deposit-info" class="mt-2 pt-2 border-t border-theme text-[11px] font-extrabold" style="color: var(--success-ink);">
+              ₹500.00 Visit Deposit Paid &bull; Deductible from Post-Checkup Bill
+            </div>
+          </div>
+          <div id="pass-qr-box" class="w-28 h-28 mx-auto rounded-xl overflow-hidden border border-theme bg-white p-1.5"></div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button type="button" id="pass-open-portal" class="btn-primary flex-1 px-4 py-2.5 text-sm">Open My Patient Portal</button>
+            <button type="button" id="pass-register-another" class="btn-outline px-4 py-2.5 text-sm">Register Another</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: STAFF LOGIN -->
+      <form id="auth-panel-staff" class="hidden space-y-4" novalidate>
+        <div>
+          <label for="login-staff-user" class="block text-xs font-extrabold uppercase text-sub mb-1">Staff Username</label>
+          <input id="login-staff-user" type="text" class="field-input" value="staff" placeholder="staff">
+        </div>
+        <div>
+          <label for="login-staff-pass" class="block text-xs font-extrabold uppercase text-sub mb-1">Access PIN / Password</label>
+          <input id="login-staff-pass" type="password" class="field-input" placeholder="Enter 1234">
+          <p class="text-[11px] text-sub font-semibold mt-1 mb-0">Demo credentials: <strong>staff</strong> / <strong>1234</strong></p>
+        </div>
+        <div id="login-staff-error" class="hidden error-banner" role="alert"></div>
+        <button type="submit" class="btn-primary w-full px-4 py-3 text-sm">Sign In to Staff Portal</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: PATIENT PORTAL (5 TABS INCLUDING FOOD MINI-APP)   -->
+  <!-- ========================================================= -->
+  <main id="view-patient" class="hidden max-w-5xl mx-auto px-4 py-5 space-y-5">
+    <div class="tab-bar grid-cols-2 sm:grid-cols-5" role="tablist" aria-label="Patient Portal Sections">
+      <button type="button" id="pt-tab-queue" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="true" aria-controls="pt-panel-queue">Queue &amp; Comfort</button>
+      <button type="button" id="pt-tab-food" class="tab-btn text-xs sm:text-sm flex items-center justify-center gap-1.5" role="tab" aria-selected="false" aria-controls="pt-panel-food">
+        <span>🍽️ Food</span>
+        <span id="pt-food-cart-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold text-white" style="background-color: #EA580C;">0</span>
+      </button>
+      <button type="button" id="pt-tab-reports" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="false" aria-controls="pt-panel-reports">My Reports</button>
+      <button type="button" id="pt-tab-bills" class="tab-btn text-xs sm:text-sm flex items-center justify-center gap-1.5" role="tab" aria-selected="false" aria-controls="pt-panel-bills">
+        <span>My Bills</span>
+        <span id="pt-bills-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold surface-accent">0</span>
+      </button>
+      <button type="button" id="pt-tab-gps" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="false" aria-controls="pt-panel-gps">Indoor GPS</button>
+    </div>
+
+    <!-- PATIENT TAB A: QUEUE & COMFORT -->
+    <section id="pt-panel-queue" class="space-y-4">
+      <!-- Check-up Completed Banner -->
+      <div id="pt-checkup-banner" class="hidden surface-card p-4 border-l-4 flex flex-wrap items-center justify-between gap-3" style="border-left-color: #16A34A; background-color: var(--success-bg); color: var(--success-ink);">
+        <div class="flex-1 min-w-[220px]">
+          <div class="text-xs font-extrabold uppercase tracking-wide">Check-up Completed</div>
+          <div id="pt-checkup-banner-text" class="text-sm font-bold"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="pt-book-return-btn" class="btn-outline px-3.5 py-2 text-xs" style="min-height: 36px; background-color: var(--card);">Book Another Check-up (₹500)</button>
+          <button type="button" id="pt-goto-bill-btn" class="btn-primary px-4 py-2 text-xs" style="min-height: 36px;">View My Bill</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Live Queue Card -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="surface-card p-5 space-y-4" aria-live="polite">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-sub">Assigned Consultation</div>
+              <div id="pt-doctor-room" class="text-base font-extrabold">Dr. Name • Department (Room)</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="surface-soft rounded-2xl p-4">
+                <div class="text-xs font-bold text-sub">Now Serving</div>
+                <div id="pt-serving" class="text-3xl font-extrabold mt-0.5">CV-10</div>
+              </div>
+              <div class="surface-accent rounded-2xl p-4">
+                <div class="text-xs font-bold opacity-90">Your Ticket</div>
+                <div id="pt-ticket" class="text-3xl font-extrabold mt-0.5">CV-14</div>
+              </div>
+            </div>
+            <div id="pt-progress-wrap" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+              <div id="pt-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="flex items-center justify-between text-sm font-extrabold">
+              <span id="pt-ahead">4 patients ahead</span>
+              <span id="pt-wait" style="color: var(--accent);">About 32 min</span>
+            </div>
+            <div id="pt-status-msg" class="surface-warm rounded-xl p-3.5 text-sm font-bold">
+              You are checked in and your turn is moving smoothly.
+            </div>
+          </div>
+
+          <!-- Comfort Corner -->
+          <div class="surface-card p-5 space-y-3">
+            <div>
+              <h2 class="text-base font-extrabold m-0">Comfort Corner</h2>
+              <p class="text-xs text-sub font-semibold m-0">Tap Drinking Water (₹20), open our embedded Food app for fresh meals, or request free Wheelchair Help.</p>
+            </div>
+            <div id="pt-comfort-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-item="Drinking Water" data-price="20" class="btn-outline px-3 py-2.5 text-xs flex flex-col items-center justify-center leading-tight">
+                <span>Drinking Water</span>
+                <span class="text-[10px] font-extrabold mt-0.5" style="color: var(--accent);">₹20 • Pay</span>
+              </button>
+              <button type="button" data-open-food="true" class="btn-outline px-3 py-2.5 text-xs flex flex-col items-center justify-center leading-tight" style="border-color: #EA580C;">
+                <span class="font-extrabold" style="color: #EA580C;">🍽️ Food</span>
+                <span class="text-[10px] font-extrabold mt-0.5 text-sub">Open CareBite App &rarr;</span>
+              </button>
+              <button type="button" data-item="Wheelchair Assistance" data-price="0" class="btn-outline px-3 py-2.5 text-xs flex flex-col items-center justify-center leading-tight">
+                <span>Wheelchair Help</span>
+                <span class="text-[10px] text-sub font-bold mt-0.5">Free</span>
+              </button>
+            </div>
+            <ul id="pt-comfort-log" class="list-none p-0 m-0 divide-y border-theme"></ul>
+          </div>
+        </div>
+
+        <!-- Live SMS & App Updates Feed -->
+        <div class="lg:col-span-5 surface-card p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-extrabold m-0">Live SMS &amp; App Feed</h2>
+            <p id="pt-sms-sub" class="text-xs text-sub font-semibold m-0">Real-time notifications</p>
+          </div>
+          <ul id="pt-sms-feed" class="list-none p-0 m-0 space-y-2.5 max-h-[420px] overflow-y-auto"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATIENT TAB A2: EMBEDDED FOOD MINI-APP (HOTSTAR-STYLE IN-APP EXPERIENCE) -->
+    <section id="pt-panel-food" class="hidden space-y-4">
+      <div class="food-miniapp-shell">
+        <!-- Hotstar-style Picture-in-Picture Live Queue Strip (Watch Queue While Ordering) -->
+        <div class="food-pip-bar px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-white uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-white live-blink"></span>
+              Live Queue
+            </span>
+            <span class="font-bold">Now Serving: <strong id="food-pip-serving" class="text-cyan-300">CV-10</strong></span>
+            <span class="opacity-60">&bull;</span>
+            <span class="font-bold">Your Ticket: <strong id="food-pip-ticket" class="text-white">CV-14</strong></span>
+            <span id="food-pip-eta" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold" style="background-color: rgba(92, 201, 204, 0.2); color: #7AD6D9;">~32 min wait</span>
+          </div>
+          <button type="button" id="food-pip-back-queue" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border border-white/25 hover:bg-white/10 transition cursor-pointer">
+            &larr; Full Queue View
+          </button>
+        </div>
+
+        <!-- Distinct Food Mini-App Branded Header -->
+        <div class="food-miniapp-header p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl shrink-0" aria-hidden="true">🍲</div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest bg-black/20 px-2 py-0.5 rounded-full">Partner Mini-App</span>
+                  <span class="text-[10px] font-extrabold bg-emerald-500/90 text-white px-2 py-0.5 rounded-full">100% Pure Veg &bull; Hygienic Kitchen</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold m-0 mt-0.5">CareBite Express</h2>
+                <p id="food-delivery-loc" class="text-xs font-bold opacity-95 m-0">Delivering directly to OP Waiting Seat &bull; 8–12 mins</p>
+              </div>
+            </div>
+            <button type="button" id="food-open-cart-top" class="px-3.5 py-2 rounded-xl bg-white text-orange-700 font-extrabold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer hover:bg-orange-50 transition">
+              <span>🛒 Cart</span>
+              <span id="food-top-cart-count" class="px-1.5 py-0.5 rounded-full bg-orange-600 text-white text-[10px]">0</span>
+            </button>
+          </div>
+
+          <!-- Mini-App Search Input -->
+          <div class="relative">
+            <label for="food-search" class="sr-only">Search dishes or beverages</label>
+            <input id="food-search" type="search" class="w-full rounded-xl px-4 py-2.5 text-sm font-bold text-slate-900 bg-white placeholder:text-slate-500 border-0 focus:outline-none focus:ring-2 focus:ring-amber-300" placeholder="Search Idli, Pongal, Curd Rice, Soup, Tender Coconut, Coffee...">
+          </div>
+        </div>
+
+        <!-- Mini-App Body -->
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- Active Food Orders Live Tracker (Visible when patient has placed food orders) -->
+          <div id="food-active-orders-wrap" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-sub m-0">Live Order Tracking</h3>
+              <span class="text-[11px] font-bold" style="color: #EA580C;">Synced with Hospital Delivery Staff</span>
+            </div>
+            <div id="food-active-orders-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Category Pills & Patient-Safe Filter -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div id="food-cat-pills" class="flex flex-wrap gap-1.5">
+              <button type="button" data-food-cat="ALL" class="btn-food-outline is-active px-3 py-1 text-xs">All Menu</button>
+              <button type="button" data-food-cat="Tiffin" class="btn-food-outline px-3 py-1 text-xs">South Indian Tiffin</button>
+              <button type="button" data-food-cat="Meals" class="btn-food-outline px-3 py-1 text-xs">Light Meals</button>
+              <button type="button" data-food-cat="Drinks" class="btn-food-outline px-3 py-1 text-xs">Juices &amp; Drinks</button>
+              <button type="button" data-food-cat="Snacks" class="btn-food-outline px-3 py-1 text-xs">Healthy Snacks</button>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl surface-soft text-xs font-extrabold cursor-pointer">
+              <input id="food-safe-toggle" type="checkbox" class="w-4 h-4 accent-[#EA580C]">
+              <span>Patient-Safe / Soft Diet Only</span>
+            </label>
+          </div>
+
+          <!-- Menu Items Grid -->
+          <div id="food-menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <!-- Sticky Bottom Floating Cart Bar inside the Mini-App -->
+        <div id="food-floating-cart" class="hidden sticky bottom-0 z-20 p-3 sm:p-4 border-t border-theme" style="background-color: color-mix(in srgb, var(--card) 95%, transparent); backdrop-filter: blur(8px);">
+          <div class="rounded-2xl p-3 sm:px-4 flex flex-wrap items-center justify-between gap-3 text-white shadow-lg" style="background: linear-gradient(90deg, #EA580C 0%, #DC2626 100%);">
+            <div>
+              <div id="food-float-summary" class="text-sm font-extrabold">0 Items &bull; ₹0.00</div>
+              <div class="text-[11px] font-bold opacity-90">Instant delivery to your waiting seat &bull; Zero delivery fee</div>
+            </div>
+            <button type="button" id="food-float-checkout-btn" class="px-4 py-2 rounded-xl bg-white text-orange-700 font-extrabold text-xs cursor-pointer hover:bg-orange-50 transition">
+              View Cart &amp; Checkout &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATIENT TAB B: MY REPORTS -->
+    <section id="pt-panel-reports" class="hidden space-y-4">
+      <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="rep-avatar" class="w-11 h-11 rounded-full surface-accent flex items-center justify-center font-extrabold text-sm shrink-0">PT</div>
+          <div>
+            <div id="rep-patient-name" class="text-base font-extrabold">Patient Name</div>
+            <div id="rep-patient-meta" class="text-xs text-sub font-bold">ID • Age • Department</div>
+          </div>
+        </div>
+        <div class="flex-1 min-w-[200px] max-w-xs">
+          <input id="rep-search" type="search" class="field-input text-sm" placeholder="Search reports or doctors...">
+        </div>
+      </div>
+
+      <div id="rep-filter-pills" class="flex flex-wrap gap-2">
+        <button type="button" data-cat="ALL" class="btn-outline is-active px-3.5 py-1.5 text-xs" style="min-height: 36px;">All Reports</button>
+        <button type="button" data-cat="Lab" class="btn-outline px-3.5 py-1.5 text-xs" style="min-height: 36px;">Lab</button>
+        <button type="button" data-cat="Imaging" class="btn-outline px-3.5 py-1.5 text-xs" style="min-height: 36px;">Imaging</button>
+        <button type="button" data-cat="Prescription" class="btn-outline px-3.5 py-1.5 text-xs" style="min-height: 36px;">Prescription</button>
+        <button type="button" data-cat="Intake" class="btn-outline px-3.5 py-1.5 text-xs" style="min-height: 36px;">Intake</button>
+      </div>
+
+      <div id="rep-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PATIENT TAB C: MY BILLS (POST-CHECKUP ONLY) -->
+    <section id="pt-panel-bills" class="hidden space-y-4">
+      <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold m-0">Post-Checkup Hospital Bills &amp; Receipts</h2>
+          <p id="bills-header-sub" class="text-xs text-sub font-bold m-0">Itemized bills with automatic ₹500 visit deposit credit</p>
+        </div>
+        <span id="bills-summary-pill" class="px-3 py-1 rounded-full text-xs font-extrabold surface-soft">0 Bills</span>
+      </div>
+      <div id="pt-bills-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PATIENT TAB D: INDOOR GPS NAVIGATION -->
+    <section id="pt-panel-gps" class="hidden space-y-4">
+      <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div id="gps-dest-pills" class="flex flex-wrap gap-2">
+          <button type="button" id="gps-btn-doctor" data-dest="assigned" class="btn-outline is-active px-3 py-1.5 text-xs" style="min-height: 36px;">My Doctor's Room</button>
+          <button type="button" data-dest="lab" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Diagnostics Lab</button>
+          <button type="button" data-dest="pharmacy" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Pharmacy</button>
+          <button type="button" data-dest="billing" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Billing Counter</button>
+          <button type="button" data-dest="cafeteria" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Cafeteria</button>
+        </div>
+        <span id="gps-eta-badge" class="px-3 py-1 rounded-full text-xs font-extrabold surface-info">2 min walk</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- SVG Floor Map -->
+        <div class="lg:col-span-7 surface-card p-4 space-y-3">
+          <div class="w-full overflow-hidden rounded-xl border border-theme" style="background-color: var(--map-bg);">
+            <svg viewBox="0 0 640 390" class="w-full h-auto block" role="img" aria-label="Indoor Hospital Floor Map">
+              <!-- Corridors -->
+              <rect x="274" y="20" width="48" height="350" rx="8" fill="var(--map-corridor)"/>
+              <rect x="274" y="190" width="346" height="40" rx="8" fill="var(--map-corridor)"/>
+              <text id="gps-map-corridor" x="298" y="200" text-anchor="middle" fill="var(--sub)" font-size="9" font-weight="800" transform="rotate(-90 298 200)">OP WING CORRIDOR</text>
+
+              <!-- Diagnostics Lab -->
+              <rect x="24" y="24" width="226" height="92" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text id="gps-map-lab-title" x="137" y="64" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">Diagnostics Lab</text>
+              <text id="gps-map-lab-sub" x="137" y="82" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Room 105</text>
+
+              <!-- Restricted Staff Area -->
+              <rect x="24" y="132" width="226" height="90" rx="12" fill="var(--danger-bg)" stroke="var(--danger-line)" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="137" y="174" text-anchor="middle" fill="var(--danger-ink)" font-size="12" font-weight="800">Restricted Staff Area</text>
+              <text x="137" y="192" text-anchor="middle" fill="var(--danger-ink)" font-size="10" font-weight="700">Authorized Personnel Only</text>
+
+              <!-- Waiting Zone & Billing -->
+              <rect x="24" y="238" width="226" height="128" rx="12" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/>
+              <text id="gps-map-wait-title" x="137" y="274" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">OP Waiting Zone</text>
+              <text x="137" y="294" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Registration &amp; Billing Counter</text>
+              <text id="gps-map-entrance" x="137" y="352" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="800">Main Entrance</text>
+
+              <!-- Consultation Rooms -->
+              <rect x="342" y="24" width="138" height="72" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text id="gps-map-r1-title" x="411" y="56" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Room 202</text>
+              <text id="gps-map-r1-sub" x="411" y="74" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Pediatrics</text>
+
+              <rect x="492" y="24" width="128" height="72" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text id="gps-map-r2-title" x="556" y="56" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Room 204</text>
+              <text id="gps-map-r2-sub" x="556" y="74" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">General Medicine</text>
+
+              <rect x="342" y="108" width="138" height="72" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text id="gps-map-r3-title" x="411" y="140" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Room 208</text>
+              <text id="gps-map-r3-sub" x="411" y="158" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Cardiology</text>
+
+              <rect x="492" y="108" width="128" height="72" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text id="gps-map-r4-title" x="556" y="140" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Room 210</text>
+              <text id="gps-map-r4-sub" x="556" y="158" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Orthopedics</text>
+
+              <!-- Pharmacy & Cafeteria -->
+              <rect x="342" y="242" width="138" height="124" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text x="411" y="298" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">Pharmacy</text>
+              <text x="411" y="316" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">OP Medicine Counter</text>
+
+              <rect x="492" y="242" width="128" height="124" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text x="556" y="298" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">Cafeteria</text>
+              <text x="556" y="316" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Refreshments &amp; Water</text>
+
+              <!-- Animated Route -->
+              <polyline id="gps-route-line" points="137,310 298,310" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="route-animated"/>
+
+              <!-- Destination Pin -->
+              <g id="gps-dest-marker" transform="translate(551, 80)">
+                <circle r="9" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"/>
+              </g>
+
+              <!-- User Live GPS Marker -->
+              <g id="gps-user-marker" transform="translate(137, 310)">
+                <circle r="12" fill="var(--accent)" class="gps-ring"/>
+                <circle r="7.5" fill="var(--accent)" stroke="#FFFFFF" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="gps-simulate-btn" class="btn-primary flex-1 px-4 py-2.5 text-xs">Simulate Walk</button>
+            <button type="button" id="gps-reset-btn" class="btn-outline px-4 py-2.5 text-xs">Reset Position</button>
+          </div>
+        </div>
+
+        <!-- Turn-by-Turn Steps -->
+        <div class="lg:col-span-5 surface-card p-4 space-y-3">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase text-sub">Navigating To</div>
+            <div id="gps-dest-title" class="text-sm font-extrabold">Room 204</div>
+          </div>
+          <ol id="gps-steps-list" class="list-none p-0 m-0 space-y-2"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: STAFF PORTAL (3 TABS)                             -->
+  <!-- ========================================================= -->
+  <main id="view-staff" class="hidden max-w-5xl mx-auto px-4 py-5 space-y-5">
+    <div class="tab-bar grid-cols-3" role="tablist" aria-label="Staff Portal Sections">
+      <button type="button" id="st-tab-queue" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="true" aria-controls="st-panel-queue">Queue &amp; Comfort</button>
+      <button type="button" id="st-tab-patients" class="tab-btn text-xs sm:text-sm" role="tab" aria-selected="false" aria-controls="st-panel-patients">Patients &amp; Billing</button>
+      <button type="button" id="st-tab-safety" class="tab-btn text-xs sm:text-sm flex items-center justify-center gap-1.5" role="tab" aria-selected="false" aria-controls="st-panel-safety">
+        <span>Safety &amp; GPS</span>
+        <span id="st-safety-alert-dot" class="hidden w-2.5 h-2.5 rounded-full bg-red-600"></span>
+      </button>
+    </div>
+
+    <!-- STAFF TAB A: QUEUE & COMFORT -->
+    <section id="st-panel-queue" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="surface-card p-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="surface-accent rounded-2xl p-4">
+              <div class="text-xs font-bold opacity-90">Now Serving</div>
+              <div id="st-serving" class="text-3xl font-extrabold mt-0.5">CV-10</div>
+            </div>
+            <div class="surface-soft rounded-2xl p-4">
+              <div class="text-xs font-bold text-sub">In Queue</div>
+              <div id="st-waiting-count" class="text-3xl font-extrabold mt-0.5">2</div>
+            </div>
+          </div>
+          <div id="st-queue-meta" class="text-xs font-bold text-sub"></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="st-next-btn" class="btn-primary col-span-2 px-4 py-3 text-sm">Call Next Ticket &rarr;</button>
+            <button type="button" id="st-prev-btn" class="btn-outline px-3 py-2 text-xs">&larr; Previous</button>
+            <button type="button" id="st-reset-btn" class="btn-subtle px-3 py-2 text-xs">Reset Queue</button>
+          </div>
+        </div>
+
+        <form id="st-sms-form" class="surface-card p-5 space-y-3">
+          <div>
+            <h2 class="text-base font-extrabold m-0">Broadcast SMS Update</h2>
+            <p class="text-xs text-sub font-semibold m-0">Send a live notice to all waiting patients at this hospital.</p>
+          </div>
+          <input id="st-sms-input" type="text" class="field-input text-sm" placeholder="e.g. Cardiology Room 208 is running smoothly.">
+          <button type="submit" class="btn-primary w-full px-4 py-2.5 text-xs">Send Live Broadcast</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 surface-card p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold m-0">Incoming Comfort Requests</h2>
+            <p class="text-xs text-sub font-semibold m-0">Fulfill requests to notify patients in real time.</p>
+          </div>
+          <button type="button" id="st-clear-completed" class="hidden btn-subtle px-3 py-1.5 text-xs" style="min-height: 34px;">Clear Fulfilled</button>
+        </div>
+        <ul id="st-comfort-list" class="list-none p-0 m-0 space-y-2.5"></ul>
+      </div>
+    </section>
+
+    <!-- STAFF TAB B: REGISTERED PATIENTS & POST-CHECKUP BILLING -->
+    <section id="st-panel-patients" class="hidden space-y-4">
+      <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex-1 min-w-[220px]">
+          <input id="st-patient-search" type="search" class="field-input" placeholder="Search patients by name, ID, ticket, or department...">
+        </div>
+        <div class="text-xs font-bold text-sub">
+          Workflow: <strong>Call Ticket</strong> &rarr; <strong>Mark Check-up Complete</strong> &rarr; <strong>Generate Bill</strong>
+        </div>
+      </div>
+      <div id="st-patients-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- STAFF TAB C: PATIENT SAFETY & LIVE GPS -->
+    <section id="st-panel-safety" class="hidden space-y-4">
+      <!-- Emergency Alert Banner -->
+      <div id="staff-emergency-banner" class="hidden surface-card p-4 border-2 emergency-pulse space-y-3" style="background-color: var(--danger-bg); border-color: var(--danger-solid); color: var(--danger-ink);">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div id="emg-title" class="text-sm font-extrabold uppercase tracking-wide">EMERGENCY ALERT</div>
+            <div id="emg-desc" class="text-base font-extrabold mt-0.5"></div>
+            <div id="emg-meta" class="text-xs font-bold mt-0.5"></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="emg-locate-btn" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Locate on Map</button>
+            <button type="button" id="emg-dispatch-btn" class="btn-danger px-3 py-1.5 text-xs" style="min-height: 36px;">Acknowledge &amp; Dispatch Staff</button>
+            <button type="button" id="emg-resolve-btn" class="btn-subtle px-3 py-1.5 text-xs" style="min-height: 36px;">Resolve Safe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="st-tracking-toggle" class="btn-subtle px-3 py-1.5 text-xs flex items-center gap-2" style="min-height: 36px;">
+            <span id="st-tracking-dot" class="w-2.5 h-2.5 rounded-full" style="background-color: #16A34A;"></span>
+            <span id="st-tracking-label">Live GPS: Active</span>
+          </button>
+          <button type="button" id="st-sound-toggle" class="btn-subtle px-3 py-1.5 text-xs" style="min-height: 36px;">Alert Chime: On</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="sim-fall-btn" class="btn-danger px-3 py-1.5 text-xs" style="min-height: 36px;">Simulate Fall Alert</button>
+          <button type="button" id="sim-wander-btn" class="btn-outline px-3 py-1.5 text-xs" style="min-height: 36px;">Simulate Restricted Breach</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Safety SVG Map -->
+        <div class="lg:col-span-7 surface-card p-4">
+          <div class="w-full overflow-hidden rounded-xl border border-theme" style="background-color: var(--map-bg);">
+            <svg viewBox="0 0 600 380" class="w-full h-auto block" role="img" aria-label="Staff Patient Safety Live Map">
+              <!-- Central Corridor -->
+              <rect x="276" y="18" width="48" height="344" rx="8" fill="var(--map-corridor)"/>
+              <text id="safety-map-corridor" x="300" y="190" text-anchor="middle" fill="var(--sub)" font-size="9" font-weight="800" transform="rotate(-90 300 190)">MAIN CORRIDOR</text>
+
+              <!-- Ward 1 -->
+              <rect x="24" y="24" width="234" height="156" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text id="safety-map-w1-title" x="141" y="54" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">General Medical Ward</text>
+              <text id="safety-map-w1-sub" x="141" y="72" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Monitored Beds</text>
+
+              <!-- Ward 2 -->
+              <rect x="342" y="24" width="234" height="156" rx="12" fill="var(--map-room)" stroke="var(--map-wall)" stroke-width="2"/>
+              <text id="safety-map-w2-title" x="459" y="54" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">Memory &amp; Assisted Care</text>
+              <text id="safety-map-w2-sub" x="459" y="72" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Supervised Wing</text>
+
+              <!-- Ward 3 / Waiting Zone -->
+              <rect x="24" y="200" width="234" height="156" rx="12" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/>
+              <text id="safety-map-w3-title" x="141" y="232" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">OP Waiting &amp; Lobby</text>
+              <text id="safety-map-w3-sub" x="141" y="250" text-anchor="middle" fill="var(--sub)" font-size="10" font-weight="700">Priority Mobility Watch</text>
+
+              <!-- Restricted Sterile Area -->
+              <rect x="342" y="200" width="234" height="156" rx="12" fill="var(--danger-bg)" stroke="var(--danger-solid)" stroke-width="2" stroke-dasharray="7 4"/>
+              <text x="459" y="234" text-anchor="middle" fill="var(--danger-ink)" font-size="13" font-weight="800">RESTRICTED AREA</text>
+              <text x="459" y="252" text-anchor="middle" fill="var(--danger-ink)" font-size="10" font-weight="700">Surgical Sterile / Biohazard</text>
+
+              <!-- Focus Highlight Ring -->
+              <circle id="safety-focus-ring" cx="140" cy="110" r="24" fill="none" stroke="var(--accent)" stroke-width="3.5" opacity="0"/>
+
+              <!-- Dynamic Patient Dots Layer -->
+              <g id="safety-markers-layer"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tracked Roster & Incident Log -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="surface-card p-4 space-y-2.5">
+            <h2 class="text-sm font-extrabold m-0">Monitored Patients Roster</h2>
+            <div id="st-roster-list" class="space-y-2"></div>
+          </div>
+          <div class="surface-card p-4 space-y-2">
+            <h2 class="text-sm font-extrabold m-0">Safety Incident Log</h2>
+            <ul id="st-incident-log" class="list-none p-0 m-0 space-y-1.5 text-xs max-h-44 overflow-y-auto"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: SIMULATED QR CODE SCANNER                        -->
+  <!-- ========================================================= -->
+  <div id="qr-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="surface-card w-full max-w-sm p-5 space-y-4 text-center">
+      <h3 id="qr-modal-title" class="text-lg font-extrabold m-0">Hospital QR Check-In Scanner</h3>
+      <div class="relative w-48 h-48 mx-auto rounded-2xl border-2 border-dashed border-theme surface-soft overflow-hidden flex items-center justify-center">
+        <div class="text-xs font-extrabold text-sub px-3">Align QR code inside frame</div>
+        <div class="qr-laser absolute left-2 right-2 h-0.5 rounded-full" style="background-color: var(--accent);"></div>
+      </div>
+      <p id="qr-status-text" class="text-xs font-bold text-sub m-0">Choose a QR scan simulation option below:</p>
+      <div class="space-y-2">
+        <button type="button" id="qr-sim-badge" class="btn-primary w-full px-3 py-2.5 text-xs">Simulate Existing Patient Badge</button>
+        <button type="button" id="qr-sim-kiosk" class="btn-outline w-full px-3 py-2.5 text-xs">Simulate Walk-In Kiosk QR (Register)</button>
+        <button type="button" id="qr-close-btn" class="btn-subtle w-full px-3 py-2 text-xs">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: MEDICAL REPORT DETAIL VIEWER                     -->
+  <!-- ========================================================= -->
+  <div id="report-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="rep-modal-title">
+    <div class="surface-card w-full max-w-2xl p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-theme pb-4">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-xl p-1 flex items-center justify-center shrink-0 border border-theme" style="background-color: #F7F9FA;" aria-hidden="true">
+            <svg class="w-full h-full"><use href="#cc-med-logo"/></svg>
+          </div>
+          <div>
+            <div id="rep-modal-cat" class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--accent);">Report</div>
+            <h3 id="rep-modal-title" class="text-lg font-extrabold m-0">Medical Report</h3>
+            <p id="rep-modal-sub" class="text-xs text-sub font-semibold m-0"></p>
+          </div>
+        </div>
+        <span id="rep-modal-status" class="px-3 py-1 rounded-full text-xs font-extrabold badge-normal shrink-0">Normal</span>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-theme">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="surface-soft text-xs uppercase">
+              <th class="p-3 font-extrabold">Parameter</th>
+              <th class="p-3 font-extrabold">Result</th>
+              <th class="p-3 font-extrabold">Reference</th>
+              <th class="p-3 font-extrabold">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rep-modal-rows" class="divide-y border-theme"></tbody>
+        </table>
+      </div>
+
+      <div class="surface-soft rounded-xl p-3.5 text-sm">
+        <div class="text-xs font-extrabold uppercase text-sub mb-1">Physician Notes</div>
+        <p id="rep-modal-notes" class="m-0 font-semibold"></p>
+      </div>
+
+      <div class="no-print flex flex-wrap justify-end gap-2.5 pt-1">
+        <button type="button" id="rep-print-btn" class="btn-outline px-4 py-2.5 text-sm">Print / Save PDF</button>
+        <button type="button" id="rep-close-btn" class="btn-primary px-5 py-2.5 text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: STAFF "ADD MEDICAL REPORT"                       -->
+  <!-- ========================================================= -->
+  <div id="add-report-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="add-rep-title">
+    <div class="surface-card w-full max-w-lg p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-theme pb-3">
+        <div>
+          <h3 id="add-rep-title" class="text-lg font-extrabold m-0">Publish Medical Report</h3>
+          <p id="add-rep-patient-label" class="text-xs text-sub font-bold m-0"></p>
+        </div>
+        <button type="button" id="add-rep-close" class="btn-subtle px-3 py-1 text-xs" style="min-height: 34px;">Close</button>
+      </div>
+
+      <form id="add-rep-form" class="space-y-3" novalidate>
+        <input type="hidden" id="add-rep-pid">
+        <div>
+          <label for="add-rep-name" class="block text-xs font-extrabold mb-1">Report Title</label>
+          <input id="add-rep-name" type="text" class="field-input text-sm" placeholder="e.g. Blood Glucose & Vitals Check">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="add-rep-cat" class="block text-xs font-extrabold mb-1">Category</label>
+            <select id="add-rep-cat" class="field-input text-sm">
+              <option value="Lab">Lab</option>
+              <option value="Imaging">Imaging</option>
+              <option value="Prescription">Prescription</option>
+              <option value="Intake">Intake</option>
+            </select>
+          </div>
+          <div>
+            <label for="add-rep-status" class="block text-xs font-extrabold mb-1">Clinical Status</label>
+            <select id="add-rep-status" class="field-input text-sm">
+              <option value="Normal">Normal</option>
+              <option value="Review Ready">Review Ready</option>
+              <option value="Action Needed">Action Needed</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="add-rep-param" class="block text-xs font-extrabold mb-1">Key Parameter</label>
+            <input id="add-rep-param" type="text" class="field-input text-sm" placeholder="e.g. Blood Pressure">
+          </div>
+          <div>
+            <label for="add-rep-val" class="block text-xs font-extrabold mb-1">Measured Value</label>
+            <input id="add-rep-val" type="text" class="field-input text-sm" placeholder="e.g. 118/76 mmHg">
+          </div>
+        </div>
+        <div>
+          <label for="add-rep-notes" class="block text-xs font-extrabold mb-1">Doctor's Notes</label>
+          <textarea id="add-rep-notes" rows="3" class="field-input text-sm" placeholder="Clear guidance for the patient..."></textarea>
+        </div>
+        <div id="add-rep-error" class="hidden error-banner" role="alert"></div>
+        <button type="submit" class="btn-primary w-full px-4 py-3 text-sm">Publish to Patient Portal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: STAFF "GENERATE POST-CHECKUP BILL"               -->
+  <!-- ========================================================= -->
+  <div id="generate-bill-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="gen-bill-title">
+    <div class="surface-card w-full max-w-lg p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-theme pb-3">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold badge-normal mb-1">Check-up Verified Complete</span>
+          <h3 id="gen-bill-title" class="text-lg font-extrabold m-0">Generate Post-Checkup Bill</h3>
+          <p id="gen-bill-patient-label" class="text-xs text-sub font-bold m-0"></p>
+        </div>
+        <button type="button" id="gen-bill-close" class="btn-subtle px-3 py-1 text-xs" style="min-height: 34px;">Close</button>
+      </div>
+
+      <form id="gen-bill-form" class="space-y-3" novalidate>
+        <input type="hidden" id="gen-bill-pid">
+
+        <div class="grid grid-cols-12 gap-2 items-end">
+          <div class="col-span-8">
+            <label for="bill-in-op-note" class="block text-xs font-extrabold mb-1">OP Consultation Fee</label>
+            <input id="bill-in-op-note" type="text" class="field-input text-xs" value="Outpatient Consultation">
+          </div>
+          <div class="col-span-4">
+            <label for="bill-in-op" class="block text-xs font-extrabold mb-1">Amount (₹)</label>
+            <input id="bill-in-op" type="number" min="0" step="1" class="field-input text-sm" value="150">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-end">
+          <div class="col-span-8">
+            <label for="bill-in-lab-note" class="block text-xs font-extrabold mb-1">Diagnostic / Lab Tests</label>
+            <input id="bill-in-lab-note" type="text" class="field-input text-xs" placeholder="e.g. CBC / X-Ray / ECG" value="Routine Lab & Diagnostics">
+          </div>
+          <div class="col-span-4">
+            <label for="bill-in-lab" class="block text-xs font-extrabold mb-1">Amount (₹)</label>
+            <input id="bill-in-lab" type="number" min="0" step="1" class="field-input text-sm" value="250">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-end">
+          <div class="col-span-8">
+            <label for="bill-in-pharm-note" class="block text-xs font-extrabold mb-1">Pharmacy Medicines</label>
+            <input id="bill-in-pharm-note" type="text" class="field-input text-xs" placeholder="e.g. Prescribed medications" value="Prescribed OP Medicines">
+          </div>
+          <div class="col-span-4">
+            <label for="bill-in-pharm" class="block text-xs font-extrabold mb-1">Amount (₹)</label>
+            <input id="bill-in-pharm" type="number" min="0" step="1" class="field-input text-sm" value="200">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-end">
+          <div class="col-span-8">
+            <label for="bill-in-misc-note" class="block text-xs font-extrabold mb-1">Procedure / Dressing / Misc</label>
+            <input id="bill-in-misc-note" type="text" class="field-input text-xs" placeholder="e.g. Nursing care / Dressing" value="Procedure & Nursing Care">
+          </div>
+          <div class="col-span-4">
+            <label for="bill-in-misc" class="block text-xs font-extrabold mb-1">Amount (₹)</label>
+            <input id="bill-in-misc" type="number" min="0" step="1" class="field-input text-sm" value="0">
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 p-3 rounded-xl surface-soft cursor-pointer">
+          <input id="bill-in-subsidy" type="checkbox" class="mt-1 w-4 h-4 accent-[#1B8A8F] shrink-0">
+          <span class="text-xs font-bold leading-snug">
+            Apply TN Govt / CMCHIS Scheme Subsidy <span class="text-sub font-semibold">(100% Free Govt Care — sets Net Payable to ₹0.00)</span>
+          </span>
+        </label>
+
+        <div class="surface-soft rounded-xl p-3.5 space-y-1 text-xs font-bold">
+          <div class="flex justify-between">
+            <span class="text-sub">Subtotal</span>
+            <span id="gen-bill-preview-sub">₹600.00</span>
+          </div>
+          <div id="gen-bill-preview-sub-row" class="hidden flex justify-between" style="color: var(--success-ink);">
+            <span>TN Govt / CMCHIS Subsidy</span>
+            <span id="gen-bill-preview-deduct">-₹600.00</span>
+          </div>
+          <div id="gen-bill-preview-dep-row" class="flex justify-between" style="color: var(--success-ink);">
+            <span>Less: Registration Visit Deposit Paid</span>
+            <span id="gen-bill-preview-dep">-₹500.00</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold border-t border-theme pt-1.5 mt-1">
+            <span>Net Payable</span>
+            <span id="gen-bill-preview-net" style="color: var(--accent);">₹100.00</span>
+          </div>
+          <div id="gen-bill-preview-refund-row" class="hidden flex justify-between text-xs font-extrabold pt-1" style="color: var(--success-ink);">
+            <span>Refundable Deposit Balance</span>
+            <span id="gen-bill-preview-refund">₹0.00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary w-full px-4 py-3 text-sm">
+          Issue Official Post-Checkup Bill
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 5: OFFICIAL HOSPITAL CHECK-UP BILL / RECEIPT        -->
+  <!-- ========================================================= -->
+  <div id="bill-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="bill-modal-hosp">
+    <div class="surface-card w-full max-w-2xl p-5 sm:p-6 space-y-4 my-auto">
+      <!-- Official Hospital Header with Logo -->
+      <div class="flex items-start justify-between gap-3 border-b border-theme pb-4">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-xl p-1 flex items-center justify-center shrink-0 border border-theme" style="background-color: #F7F9FA;" aria-hidden="true">
+            <svg class="w-full h-full"><use href="#cc-med-logo"/></svg>
+          </div>
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--accent);">Official Hospital Check-up Bill &amp; Receipt</div>
+            <h3 id="bill-modal-hosp" class="text-lg sm:text-xl font-extrabold m-0">Government Hospital Covai</h3>
+            <p id="bill-modal-addr" class="text-xs text-sub font-semibold m-0"></p>
+          </div>
+        </div>
+        <span id="bill-modal-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold badge-normal shrink-0">Paid</span>
+      </div>
+
+      <!-- Patient & Bill Metadata -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 surface-soft rounded-xl p-3 text-xs">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase text-sub">Bill Number</div>
+          <div id="bill-m-no" class="font-extrabold">BILL-CV-2026-001</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-extrabold uppercase text-sub">Date &amp; Time</div>
+          <div id="bill-m-date" class="font-bold">Nov 25, 2026</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-extrabold uppercase text-sub">Patient &amp; ID</div>
+          <div id="bill-m-patient" class="font-extrabold">Name (ID)</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-extrabold uppercase text-sub">Doctor &amp; Ticket</div>
+          <div id="bill-m-doc" class="font-bold">Dr. Name • CV-12</div>
+        </div>
+      </div>
+
+      <!-- Itemized Charges Table -->
+      <div class="overflow-x-auto rounded-xl border border-theme">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="surface-soft text-xs uppercase">
+              <th class="p-3 font-extrabold">Service / Item</th>
+              <th class="p-3 font-extrabold">Details</th>
+              <th class="p-3 font-extrabold text-right">Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="bill-m-rows" class="divide-y border-theme"></tbody>
+        </table>
+      </div>
+
+      <!-- Totals & Subsidy Breakdown -->
+      <div class="surface-soft rounded-xl p-4 space-y-1.5 text-sm">
+        <div class="flex justify-between font-bold">
+          <span class="text-sub">Subtotal</span>
+          <span id="bill-m-subtotal">₹0.00</span>
+        </div>
+        <div id="bill-m-subsidy-row" class="hidden flex justify-between font-bold" style="color: var(--success-ink);">
+          <span>TN Govt / CMCHIS Scheme Subsidy (100%)</span>
+          <span id="bill-m-subsidy">-₹0.00</span>
+        </div>
+        <div id="bill-m-deposit-row" class="hidden flex justify-between font-bold" style="color: var(--success-ink);">
+          <span id="bill-m-deposit-label">Less: Registration Visit Deposit Paid</span>
+          <span id="bill-m-deposit">-₹500.00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold border-t border-theme pt-2 mt-1">
+          <span>Net Payable Total</span>
+          <span id="bill-m-net" style="color: var(--accent);">₹0.00</span>
+        </div>
+        <div id="bill-m-refund-row" class="hidden flex justify-between text-xs font-extrabold pt-1" style="color: var(--success-ink);">
+          <span>Refundable Deposit Credit (Collect at Counter / Auto-Refund)</span>
+          <span id="bill-m-refund">₹0.00</span>
+        </div>
+        <div id="bill-m-txn-row" class="hidden text-xs font-bold text-sub pt-1">
+          Settlement Ref: <span id="bill-m-txn" class="font-extrabold" style="color: var(--ink);"></span>
+        </div>
+      </div>
+
+      <!-- Payment Settlement Actions (Shown Only When Unpaid) -->
+      <div id="bill-m-pay-box" class="no-print hidden surface-card p-3.5 space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-sub">Complete Payment Settlement</div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button type="button" id="bill-pay-upi-btn" class="btn-primary flex-1 px-4 py-2.5 text-xs">
+            Pay Online (UPI / Card)
+          </button>
+          <button type="button" id="bill-pay-counter-btn" class="btn-outline flex-1 px-4 py-2.5 text-xs">
+            Mark Pay at Billing Counter
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="no-print flex flex-wrap justify-end gap-2.5 pt-1">
+        <button type="button" id="bill-print-btn" class="btn-outline px-4 py-2.5 text-sm">Print / Save Bill as PDF</button>
+        <button type="button" id="bill-close-btn" class="btn-primary px-5 py-2.5 text-sm">Close Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 6: RETURN / FOLLOW-UP CHECK-UP PAYMENT (₹500)       -->
+  <!-- ========================================================= -->
+  <div id="return-visit-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="ret-modal-title">
+    <div class="surface-card w-full max-w-lg p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-theme pb-3">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold surface-info mb-1">Returning Patient Check-In</span>
+          <h3 id="ret-modal-title" class="text-lg font-extrabold m-0">Book Another Check-up</h3>
+          <p id="ret-patient-label" class="text-xs text-sub font-bold m-0"></p>
+        </div>
+        <button type="button" id="ret-close-btn" class="btn-subtle px-3 py-1 text-xs" style="min-height: 34px;">Close</button>
+      </div>
+
+      <form id="return-visit-form" class="space-y-3" novalidate>
+        <input type="hidden" id="ret-pid">
+
+        <div>
+          <label for="ret-dept" class="block text-xs font-extrabold uppercase text-sub mb-1">Department &amp; Doctor for This Check-up</label>
+          <select id="ret-dept" class="field-input text-sm"></select>
+        </div>
+
+        <div>
+          <label for="ret-reason" class="block text-xs font-extrabold uppercase text-sub mb-1">Reason for Return Visit (Optional)</label>
+          <input id="ret-reason" type="text" class="field-input text-sm" placeholder="e.g. Follow-up after lab report, routine review">
+        </div>
+
+        <!-- Mandatory ₹500 Return Visit Deposit -->
+        <div class="surface-soft rounded-2xl p-3.5 space-y-2.5 border border-theme">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent);">Return Check-up Deposit</div>
+              <div class="text-[11px] text-sub font-bold">Prevents fake bookings &bull; Automatically reduced in your new post-checkup bill</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-sm font-extrabold surface-accent shrink-0">₹500.00</span>
+          </div>
+          <div>
+            <label for="ret-pay-method" class="block text-[11px] font-extrabold uppercase text-sub mb-1">Payment Method *</label>
+            <select id="ret-pay-method" class="field-input text-xs">
+              <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+              <option value="Debit / Credit Card">Debit / Credit Card</option>
+              <option value="Hospital Registration Counter">Hospital Registration Counter (Cash / Card)</option>
+            </select>
+          </div>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input id="ret-pay-confirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#1B8A8F] shrink-0">
+            <span class="text-xs font-bold leading-snug">
+              I authorize the <strong>₹500.00</strong> return check-up deposit (credited &amp; deducted from my new bill after check-up).
+            </span>
+          </label>
+        </div>
+
+        <div id="ret-error" class="hidden error-banner" role="alert"></div>
+
+        <button type="submit" class="btn-primary w-full px-4 py-3 text-sm">
+          Pay ₹500 &amp; Issue New Queue Ticket
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 7: COMFORT REFRESHMENT PAYMENT (WATER / SNACKS)     -->
+  <!-- ========================================================= -->
+  <div id="comfort-pay-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="cfr-modal-title">
+    <div class="surface-card w-full max-w-md p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-theme pb-3">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold surface-info mb-1">Comfort Corner Payment</span>
+          <h3 id="cfr-modal-title" class="text-lg font-extrabold m-0">Order Refreshment</h3>
+          <p id="cfr-item-sub" class="text-xs text-sub font-bold m-0">Delivered directly to your waiting seat</p>
+        </div>
+        <button type="button" id="cfr-close-btn" class="btn-subtle px-3 py-1 text-xs" style="min-height: 34px;">Close</button>
+      </div>
+
+      <form id="comfort-pay-form" class="space-y-3.5" novalidate>
+        <input type="hidden" id="cfr-item-name">
+        <input type="hidden" id="cfr-unit-price">
+
+        <div class="surface-soft rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div id="cfr-display-item" class="text-sm font-extrabold">Drinking Water</div>
+            <div id="cfr-display-unit" class="text-xs text-sub font-bold">₹20.00 per item</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="cfr-qty-minus" class="btn-subtle w-9 h-9 flex items-center justify-center text-base font-extrabold" style="min-height: 36px;" aria-label="Decrease quantity">&minus;</button>
+            <span id="cfr-qty-val" class="w-7 text-center text-sm font-extrabold">1</span>
+            <button type="button" id="cfr-qty-plus" class="btn-subtle w-9 h-9 flex items-center justify-center text-base font-extrabold" style="min-height: 36px;" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="cfr-pay-method" class="block text-xs font-extrabold uppercase text-sub mb-1">Payment Method</label>
+          <select id="cfr-pay-method" class="field-input text-sm">
+            <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+            <option value="Debit / Credit Card">Debit / Credit Card</option>
+            <option value="Cash on Delivery">Cash on Delivery (Pay Staff at Seat)</option>
+          </select>
+        </div>
+
+        <div class="surface-soft rounded-xl p-3.5 flex items-center justify-between text-sm font-extrabold">
+          <span>Total Amount</span>
+          <span id="cfr-total-display" class="text-lg" style="color: var(--accent);">₹20.00</span>
+        </div>
+
+        <label class="flex items-start gap-2 cursor-pointer">
+          <input id="cfr-pay-confirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#1B8A8F] shrink-0" checked>
+          <span id="cfr-confirm-label" class="text-xs font-bold leading-snug">
+            Confirm payment for this refreshment order.
+          </span>
+        </label>
+
+        <div id="cfr-error" class="hidden error-banner" role="alert"></div>
+
+        <button type="submit" id="cfr-submit-btn" class="btn-primary w-full px-4 py-3 text-sm">
+          Pay ₹20.00 &amp; Place Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 8: CAREBITE EXPRESS FOOD CART & CHECKOUT            -->
+  <!-- ========================================================= -->
+  <div id="food-cart-modal" class="app-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-color: rgba(13, 30, 35, 0.74); backdrop-filter: blur(4px);" role="dialog" aria-modal="true" aria-labelledby="fcart-title">
+    <div class="surface-card w-full max-w-lg p-5 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-theme pb-3">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold text-white mb-1" style="background-color: #EA580C;">CareBite Express Checkout</span>
+          <h3 id="fcart-title" class="text-lg font-extrabold m-0">Your Food Cart</h3>
+          <p id="fcart-dest-sub" class="text-xs text-sub font-bold m-0">Delivering to your waiting seat</p>
+        </div>
+        <button type="button" id="fcart-close-btn" class="btn-subtle px-3 py-1 text-xs" style="min-height: 34px;">Close</button>
+      </div>
+
+      <div id="fcart-items-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+
+      <form id="fcart-form" class="space-y-3" novalidate>
+        <div>
+          <label for="fcart-note" class="block text-xs font-extrabold uppercase text-sub mb-1">Seat / Dietary Instructions (Optional)</label>
+          <input id="fcart-note" type="text" class="field-input text-sm" placeholder="e.g. Row B seat, less spice, no sugar">
+        </div>
+        <div>
+          <label for="fcart-pay-method" class="block text-xs font-extrabold uppercase text-sub mb-1">Payment Method</label>
+          <select id="fcart-pay-method" class="field-input text-sm">
+            <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+            <option value="Debit / Credit Card">Debit / Credit Card</option>
+            <option value="Cash on Delivery">Cash on Delivery (Pay Staff at Seat)</option>
+          </select>
+        </div>
+
+        <div class="surface-soft rounded-xl p-3.5 space-y-1 text-xs font-bold">
+          <div class="flex justify-between">
+            <span class="text-sub">Item Total</span>
+            <span id="fcart-subtotal">₹0.00</span>
+          </div>
+          <div class="flex justify-between" style="color: var(--success-ink);">
+            <span>Hospital Seat Delivery</span>
+            <span>FREE</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold border-t border-theme pt-2 mt-1">
+            <span>Grand Total</span>
+            <span id="fcart-grand-total" style="color: #EA580C;">₹0.00</span>
+          </div>
+        </div>
+
+        <div id="fcart-error" class="hidden error-banner" role="alert"></div>
+
+        <div class="flex gap-2">
+          <button type="button" id="fcart-clear-btn" class="btn-subtle px-3.5 py-2.5 text-xs">Clear Cart</button>
+          <button type="submit" id="fcart-place-btn" class="btn-food flex-1 px-4 py-3 text-sm">Pay &amp; Place Food Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
