@@ -27,13 +27,17 @@ jobs:
       - name: Accept Android SDK Licenses
         run: yes | ${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Install dependencies and build Capacitor Android project
+      - name: Install dependencies, generate icons, and build APK
         working-directory: 02_Development
         run: |
           npm install
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+          if [ -f "assets/logo.png" ] && [ ! -f "assets/icon.png" ]; then
+            cp assets/logo.png assets/icon.png
+          fi
+          npx --yes @capacitor/assets generate --android
           npx cap sync android
           chmod +x android/gradlew
           cd android && ./gradlew assembleDebug --no-daemon
